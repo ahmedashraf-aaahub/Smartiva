@@ -1,0 +1,265 @@
+/* استيراد الخط */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+/* قواعد عامة */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  scroll-behavior: smooth;
+}
+body {
+  background: linear-gradient(135deg, #4DA8DA 0%, #50C878 100%);
+  color: #1F2937;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* شريط التنقل */
+nav {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: 20px auto 0 auto;
+}
+nav .logo {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-weight: 600;
+}
+nav ul li {
+  color: white;
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+}
+nav ul li:hover {
+  background-color: rgba(80, 200, 120, 0.3);
+}
+nav ul li.active {
+  background-color: #50C878;
+  color: white;
+}
+.cta {
+  background-color: #50C878;
+  padding: 8px 20px;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+.cta:hover {
+  background-color: #45b368;
+}
+.cta-alt {
+  background-color: #3FC1C9;
+  padding: 8px 20px;
+  border-radius: 30px;
+  color: white;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+.cta-alt:hover {
+  background-color: #36aab3;
+}
+
+/* هامبرجر */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+.hamburger div {
+  width: 30px;
+  height: 4px;
+  background-color: white;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+.hamburger.active div:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active div:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active div:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* القائمة الجانبية للهواتف */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 70px;
+  right: 0;
+  background: rgba(80, 200, 120, 0.9);
+  color: white;
+  width: 220px;
+  height: calc(100vh - 70px);
+  padding: 20px;
+  box-shadow: -3px 0 12px rgba(0, 0, 0, 0.3);
+  flex-direction: column;
+  gap: 15px;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  z-index: 9998;
+}
+.mobile-nav.active {
+  display: flex;
+}
+.mobile-nav li {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  font-size: 18px;
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+.mobile-nav li:hover {
+  background-color: rgba(255,255,255,0.3);
+}
+
+/* الحاوية */
+.container {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+  margin: 30px auto;
+  padding: 40px 35px;
+  max-width: 900px;
+  color: white;
+  min-height: 600px;
+}
+
+/* الصفحات */
+section.page {
+  display: none;
+  animation: fadeIn 0.5s ease forwards;
+}
+section.page.active {
+  display: block;
+}
+h1, h2, h3, h4 {
+  margin-bottom: 15px;
+  font-weight: 800;
+}
+h1 {
+  font-size: 2.7rem;
+  letter-spacing: 1.3px;
+  text-align: center;
+}
+h2 {
+  font-size: 2rem;
+  color: #A5D6A7;
+  text-align: center;
+  margin-bottom: 35px;
+}
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+button.btn {
+  background: linear-gradient(135deg, #50C878 0%, #3FC1C9 100%);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 15px 10px 30px 10px;
+  padding: 14px 36px;
+  transition: background-color 0.3s ease;
+  display: block;
+  width: 200px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 6px 20px rgba(80,200,120,0.4);
+}
+button.btn:hover {
+  background-color: #429f5b;
+}
+button.btn-secondary {
+  background-color: white;
+  color: #4da8da;
+  box-shadow: none;
+}
+button.btn-secondary:hover {
+  background-color: #e9f8f4;
+}
+
+/* استايلات الحقول */
+form {
+  max-width: 600px;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+label {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+input, select, textarea {
+  padding: 13px 16px;
+  border-radius: 18px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border: 2px solid #50C878;
+  background-color: white;
+}
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* رسالة النجاح */
+.success-msg {
+  background: #4DA8DA;
+  padding: 14px 0;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: 20px auto 30px auto;
+  font-weight: 700;
+  text-align: center;
+  display:none;
+  color: white;
+}
+.success-msg.active {
+  display: block;
+}
+
+/* الرسوميات */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
